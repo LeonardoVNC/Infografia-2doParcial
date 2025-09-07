@@ -21,8 +21,8 @@ func _on_game_timer_timeout() -> void:
 	print("Tiempito antes de... por ahora nada: %d"%time)
 	TopUI.set_counter("%d"%time)
 	if (time == 0):
-		print("Chao")
 		GameTimer.stop()
+		_handle_end_game()
 	
 func _on_turn_played():
 	if Globals.game_mode == "turnos":
@@ -30,5 +30,7 @@ func _on_turn_played():
 		print("Turnos antes de...por ahora nada: %d"%turns)
 		TopUI.set_counter("%d"%turns)
 		if (turns == 0):
-			print("chao")  
+			_handle_end_game() 
 		
+func _handle_end_game():
+	get_tree().change_scene_to_file("res://scenes/endgame.tscn")

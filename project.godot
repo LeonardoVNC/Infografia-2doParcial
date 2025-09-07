@@ -21,8 +21,8 @@ Globals="*res://globals.gd"
 
 [display]
 
-window/size/viewport_width=570
-window/size/viewport_height=980
+window/size/viewport_width=575
+window/size/viewport_height=1024
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_width"
 
