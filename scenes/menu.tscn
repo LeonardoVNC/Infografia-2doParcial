@@ -8,10 +8,10 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_v86rl"]
 font = ExtResource("3_4ytvr")
-font_size = 38
+font_size = 36
 font_color = Color(0.785212, 0.924852, 0.990127, 1)
-shadow_size = 13
-shadow_color = Color(0.0184728, 0.0842089, 0.176209, 0.139)
+shadow_size = 30
+shadow_color = Color(0, 0, 0, 0.139)
 
 [node name="Menu" type="Node2D"]
 script = ExtResource("1_yqeox")
@@ -59,4 +59,5 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="BotoncitoExit" parent="CenterMenu/VBoxContainer" instance=ExtResource("3_con2f")]
+modulate = Color(1, 0.478431, 0.803922, 1)
 layout_mode = 2
