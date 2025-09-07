@@ -236,6 +236,7 @@ func find_matches():
 				else:
 					power_piece.set_column_power()
 				power_piece.matched = false
+				power_piece.restore_dim()
 				#TODO La fichita se queda medio opaca dxxx
 		elif line.size() >= 5:
 			var power_pos = line[line.size() / 2]
@@ -244,6 +245,7 @@ func find_matches():
 				power_piece.state = PowState.ADJACENT
 				power_piece.set_adjacent_power()
 				power_piece.matched = false
+				power_piece.restore_dim()
 				#TODO La fichita se queda medio opaca dxxx
 	
 	get_parent().get_node("destroy_timer").start()

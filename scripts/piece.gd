@@ -98,3 +98,6 @@ func move(target):
 
 func dim():
 	$Sprite2D.modulate = Color(1, 1, 1, 0.5)
+	
+func restore_dim():
+	$Sprite2D.modulate = Color(1, 1, 1, 1)
