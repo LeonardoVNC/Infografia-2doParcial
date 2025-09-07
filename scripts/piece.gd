@@ -35,6 +35,14 @@ const SPRITES = {
 		"pink": "res://assets/pieces/Pink Column.png",
 		"yellow": "res://assets/pieces/Yellow Column.png",
 	},
+	"adjacent": {
+		"blue": "res://assets/pieces/Blue Adjacent.png",
+		"green": "res://assets/pieces/Green Adjacent.png",
+		"light_green": "res://assets/pieces/Light Green Adjacent.png",
+		"orange": "res://assets/pieces/Orange Adjacent.png",
+		"pink": "res://assets/pieces/Pink Adjacent.png",
+		"yellow": "res://assets/pieces/Yellow Adjacent.png",
+	},
 	"rainbow": {
 		
 	}
@@ -42,7 +50,7 @@ const SPRITES = {
 
 func _ready():
 	state = PowState.NONE
-	var path = _get_path("none")
+	var path = _get_path("adjacent")
 	print(path)
 	_set_sprite(path)
 	
@@ -58,6 +66,23 @@ func _get_path(type: String) -> String:
 		print(type)
 		return ""
 	return SPRITES[type][color]
+	
+func set_row_power() -> void:
+	state = PowState.ROW
+	var path = _get_path("row")
+	print(path)
+	_set_sprite(path)
+
+func set_column_power() -> void:
+	state = PowState.COLUMN
+	var path = _get_path("column")
+	print(path)
+	_set_sprite(path)
+
+func set_rainbow_special() -> void:
+	state = PowState.RAINBOW
+	#var path = _get_path("rainbow")
+	#print(path)
 	
 func move(target):
 	var move_tween = create_tween()
