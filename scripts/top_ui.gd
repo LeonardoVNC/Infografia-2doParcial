@@ -5,3 +5,6 @@ extends TextureRect
 
 var current_score = 0
 var current_count = 0
+
+func set_counter(text: String):
+	counter_label.text = text

@@ -1,9 +1,34 @@
 extends Node2D
 
+@onready var GameTimer = $game_timer
+@onready var TopUI = $top_ui
+@onready var GridGame = $grid
+
+var turns = 25
+var time = 10
+
 func _ready():
+	GridGame.played_turn.connect(_on_turn_played)
 	if Globals.game_mode == "turnos":
-		print("Modo por turnos activado")
+		TopUI.set_counter("%d"%turns)
 	elif Globals.game_mode == "tiempo":
-		print("Modo por tiempo activado")
-	else:
-		print("No debería pasar esto... eh... turbio")
+		TopUI.set_counter("%d"%time)
+		GameTimer.start(1)
+		
+
+func _on_game_timer_timeout() -> void:
+	time-=1
+	print("Tiempito antes de... por ahora nada: %d"%time)
+	TopUI.set_counter("%d"%time)
+	if (time == 0):
+		print("Chao")
+		GameTimer.stop()
+	
+func _on_turn_played():
+	if Globals.game_mode == "turnos":
+		turns-=1
+		print("Turnos antes de...por ahora nada: %d"%turns)
+		TopUI.set_counter("%d"%turns)
+		if (turns == 0):
+			print("chao")  
+		

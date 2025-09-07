@@ -40,7 +40,7 @@ var is_controlling = false
 
 
 # counter variables and signals
-
+signal played_turn
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -130,6 +130,7 @@ func swap_pieces(column, row, direction: Vector2):
 	other_piece.move(grid_to_pixel(column, row))
 	if not move_checked:
 		find_matches()
+		played_turn.emit()
 
 func store_info(first_piece, other_piece, place, direction):
 	piece_one = first_piece

@@ -10,7 +10,7 @@
 font = ExtResource("3_4ytvr")
 font_size = 36
 font_color = Color(0.785212, 0.924852, 0.990127, 1)
-shadow_size = 30
+shadow_size = 12
 shadow_color = Color(0, 0, 0, 0.139)
 
 [node name="Menu" type="Node2D"]
@@ -23,7 +23,7 @@ texture = ExtResource("2_vjb58")
 
 [node name="CenterLogoYTal" type="CenterContainer" parent="."]
 offset_right = 575.0
-offset_bottom = 734.0
+offset_bottom = 743.0
 
 [node name="LogoContainer" type="VBoxContainer" parent="CenterLogoYTal"]
 layout_mode = 2
