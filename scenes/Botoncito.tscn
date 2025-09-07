@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://d0sxwbqssva8n"]
 
-[ext_resource type="Texture2D" uid="uid://cdunkljd6up72" path="res://assets/bottom_ui.png" id="1_hqkyq"]
+[ext_resource type="Texture2D" uid="uid://dcw1762faq42h" path="res://assets/button_ui.png" id="1_ga1hb"]
 [ext_resource type="FontFile" uid="uid://b25431rxog83j" path="res://assets/fonts/Kenney Blocks.ttf" id="2_ga1hb"]
 [ext_resource type="Script" uid="uid://cee87k5athvhs" path="res://scenes/botoncito.gd" id="2_qlcxs"]
 
@@ -15,18 +15,20 @@ shadow_color = Color(0.086, 0.078, 0.121, 0.139)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -106.0
+offset_bottom = -888.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("1_hqkyq")
+texture_normal = ExtResource("1_ga1hb")
 script = ExtResource("2_qlcxs")
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 0
-offset_right = 574.0
-offset_bottom = 88.0
+offset_right = 465.0
+offset_bottom = 78.0
 
 [node name="Label" type="Label" parent="CenterContainer"]
 layout_mode = 2
-text = "Texto de ejemplo o eso creo"
+text = "Ejemplo o eso creo"
 label_settings = SubResource("LabelSettings_qlcxs")
 uppercase = true

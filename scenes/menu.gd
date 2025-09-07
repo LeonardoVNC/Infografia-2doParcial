@@ -1,11 +1,10 @@
 extends Node2D
 
-@onready var TurnButton = $VBoxContainer/BotoncitoTurn
-@onready var TimeButton = $VBoxContainer/BotoncitoTime
-@onready var ExitButton = $VBoxContainer/BotoncitoExit
+@onready var TurnButton = $CenterContainer/VBoxContainer/BotoncitoTurn
+@onready var TimeButton = $CenterContainer/VBoxContainer/BotoncitoTime
+@onready var ExitButton = $CenterContainer/VBoxContainer/BotoncitoExit
 
 func _ready() -> void:
-	#$VBoxContainer/TurnMode.pressed.connect(_on_turn_pressed)
 	TurnButton.set_text("Juego por turnos")
 	TimeButton.set_text("Juego por tiempo")
 	ExitButton.set_text("Salir")
