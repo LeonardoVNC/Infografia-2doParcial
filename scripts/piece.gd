@@ -1,9 +1,64 @@
 extends Node2D
 
-@export var color: String
+@onready var sprite: Sprite2D = $Sprite2D
 
+@export_enum("blue", "green", "light_green", "orange", "pink", "yellow")
+
+var color: String = "blue" 
 var matched = false
+var state = PowState.NONE
 
+enum PowState { NONE, ROW, COLUMN, RAINBOW }
+
+const SPRITES = {
+	"none": {
+		"blue": "res://assets/pieces/Blue Piece.png",
+		"green": "res://assets/pieces/Green Piece.png",
+		"light_green": "res://assets/pieces/Light Green Piece.png",
+		"orange": "res://assets/pieces/Orange Piece.png",
+		"pink": "res://assets/pieces/Pink Piece.png",
+		"yellow": "res://assets/pieces/Yellow Piece.png",
+	},
+	"row": {
+		"blue": "res://assets/pieces/Blue Row.png",
+		"green": "res://assets/pieces/Green Row.png",
+		"light_green": "res://assets/pieces/Light Green Row.png",
+		"orange": "res://assets/pieces/Orange Row.png",
+		"pink": "res://assets/pieces/Pink Row.png",
+		"yellow": "res://assets/pieces/Yellow Row.png",
+	},
+	"column": {
+		"blue": "res://assets/pieces/Blue Column.png",
+		"green": "res://assets/pieces/Green Column.png",
+		"light_green": "res://assets/pieces/Light Green Column.png",
+		"orange": "res://assets/pieces/Orange Column.png",
+		"pink": "res://assets/pieces/Pink Column.png",
+		"yellow": "res://assets/pieces/Yellow Column.png",
+	},
+	"rainbow": {
+		
+	}
+}
+
+func _ready():
+	state = PowState.NONE
+	var path = _get_path("none")
+	print(path)
+	_set_sprite(path)
+	
+func _set_sprite(path: String) -> void:
+	if path == "" : return
+	var tex = load(path)
+	sprite.texture = tex
+	
+func _get_path(type: String) -> String:
+	if !SPRITES.has(type) || !SPRITES[type].has(color):
+		print("Fijate tu lista de sprites, algo raro hay ahi")
+		print(color)
+		print(type)
+		return ""
+	return SPRITES[type][color]
+	
 func move(target):
 	var move_tween = create_tween()
 	move_tween.set_trans(Tween.TRANS_ELASTIC)
