@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://d0sxwbqssva8n"]
+
+[ext_resource type="Texture2D" uid="uid://cdunkljd6up72" path="res://assets/bottom_ui.png" id="1_hqkyq"]
+[ext_resource type="FontFile" uid="uid://b25431rxog83j" path="res://assets/fonts/Kenney Blocks.ttf" id="2_ga1hb"]
+[ext_resource type="Script" uid="uid://cee87k5athvhs" path="res://scenes/botoncito.gd" id="2_qlcxs"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qlcxs"]
+font = ExtResource("2_ga1hb")
+font_size = 26
+font_color = Color(0, 0.317488, 0.6665, 1)
+shadow_size = 8
+shadow_color = Color(0.086, 0.078, 0.121, 0.139)
+
+[node name="Botoncito" type="TextureButton"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_hqkyq")
+script = ExtResource("2_qlcxs")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 0
+offset_right = 574.0
+offset_bottom = 88.0
+
+[node name="Label" type="Label" parent="CenterContainer"]
+layout_mode = 2
+text = "Texto de ejemplo o eso creo"
+label_settings = SubResource("LabelSettings_qlcxs")
+uppercase = true
