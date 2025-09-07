@@ -1,8 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://klxb8u6c5hqc"]
+[gd_scene load_steps=7 format=3 uid="uid://klxb8u6c5hqc"]
 
 [ext_resource type="Script" uid="uid://v0b4aj8upijk" path="res://scenes/menu.gd" id="1_yqeox"]
 [ext_resource type="Texture2D" uid="uid://brp4euwugc18f" path="res://assets/background.png" id="2_vjb58"]
+[ext_resource type="FontFile" uid="uid://b25431rxog83j" path="res://assets/fonts/Kenney Blocks.ttf" id="3_4ytvr"]
 [ext_resource type="PackedScene" uid="uid://d0sxwbqssva8n" path="res://scenes/Botoncito.tscn" id="3_con2f"]
+[ext_resource type="Texture2D" uid="uid://d1bhv6fqx04ed" path="res://assets/pieces/Blue Adjacent.png" id="4_g3eks"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v86rl"]
+font = ExtResource("3_4ytvr")
+font_size = 38
+font_color = Color(0.785212, 0.924852, 0.990127, 1)
+shadow_size = 13
+shadow_color = Color(0.0184728, 0.0842089, 0.176209, 0.139)
 
 [node name="Menu" type="Node2D"]
 script = ExtResource("1_yqeox")
@@ -12,22 +21,42 @@ offset_right = 576.0
 offset_bottom = 1024.0
 texture = ExtResource("2_vjb58")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterLogoYTal" type="CenterContainer" parent="."]
+offset_right = 575.0
+offset_bottom = 734.0
+
+[node name="LogoContainer" type="VBoxContainer" parent="CenterLogoYTal"]
+layout_mode = 2
+
+[node name="Loguito" type="TextureRect" parent="CenterLogoYTal/LogoContainer"]
+layout_mode = 2
+texture = ExtResource("4_g3eks")
+expand_mode = 5
+
+[node name="Titulo" type="Label" parent="CenterLogoYTal/LogoContainer"]
+layout_mode = 2
+text = "stellar
+crush"
+label_settings = SubResource("LabelSettings_v86rl")
+horizontal_alignment = 1
+
+[node name="CenterMenu" type="CenterContainer" parent="."]
+offset_top = 457.0
 offset_right = 578.0
 offset_bottom = 1023.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterMenu"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.0
 alignment = 1
 
-[node name="BotoncitoTurn" parent="CenterContainer/VBoxContainer" instance=ExtResource("3_con2f")]
+[node name="BotoncitoTurn" parent="CenterMenu/VBoxContainer" instance=ExtResource("3_con2f")]
 layout_mode = 2
 
-[node name="BotoncitoTime" parent="CenterContainer/VBoxContainer" instance=ExtResource("3_con2f")]
+[node name="BotoncitoTime" parent="CenterMenu/VBoxContainer" instance=ExtResource("3_con2f")]
 layout_mode = 2
 
-[node name="BotoncitoExit" parent="CenterContainer/VBoxContainer" instance=ExtResource("3_con2f")]
+[node name="BotoncitoExit" parent="CenterMenu/VBoxContainer" instance=ExtResource("3_con2f")]
 layout_mode = 2
