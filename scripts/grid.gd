@@ -12,7 +12,7 @@ var state
 @export var offset: int
 @export var y_offset: int
 
-# piece array
+# piece array - Quiza haya q moverlo
 var possible_pieces = [
 	preload("res://scenes/blue_piece.tscn"),
 	preload("res://scenes/green_piece.tscn"),
@@ -21,6 +21,7 @@ var possible_pieces = [
 	preload("res://scenes/yellow_piece.tscn"),
 	preload("res://scenes/orange_piece.tscn"),
 ]
+enum PowState { NONE, ROW, COLUMN, ADJACENT, RAINBOW }
 # current pieces in scene
 var all_pieces = []
 
@@ -163,57 +164,133 @@ func _process(delta):
 	if state == MOVE:
 		touch_input()
 
-func find_matches():
+func get_line_matches():
+	var matches = []
+	
+	for j in height:
+		var count = 1
+		var last_color = ""
+		var line_positions = []
+		for i in width:
+			var piece = all_pieces[i][j]
+			if piece != null and piece.color == last_color and last_color != "":
+				count += 1
+				line_positions.append(Vector2(i, j))
+			else:
+				if count >= 3:
+					matches.append(line_positions.duplicate())
+				count = 1
+				line_positions = []
+				if piece != null:
+					line_positions.append(Vector2(i, j))
+					last_color = piece.color
+				else:
+					last_color = ""
+		if count >= 3:
+			matches.append(line_positions.duplicate())
+	
 	for i in width:
+		var count = 1
+		var last_color = ""
+		var line_positions = []
 		for j in height:
-			if all_pieces[i][j] != null:
-				var current_color = all_pieces[i][j].color
-				# detect horizontal matches
-				if (
-					i > 0 and i < width -1 
-					and 
-					all_pieces[i - 1][j] != null and all_pieces[i + 1][j]
-					and 
-					all_pieces[i - 1][j].color == current_color and all_pieces[i + 1][j].color == current_color
-				):
-					all_pieces[i - 1][j].matched = true
-					all_pieces[i - 1][j].dim()
-					all_pieces[i][j].matched = true
-					all_pieces[i][j].dim()
-					all_pieces[i + 1][j].matched = true
-					all_pieces[i + 1][j].dim()
-				# detect vertical matches
-				if (
-					j > 0 and j < height -1 
-					and 
-					all_pieces[i][j - 1] != null and all_pieces[i][j + 1]
-					and 
-					all_pieces[i][j - 1].color == current_color and all_pieces[i][j + 1].color == current_color
-				):
-					all_pieces[i][j - 1].matched = true
-					all_pieces[i][j - 1].dim()
-					all_pieces[i][j].matched = true
-					all_pieces[i][j].dim()
-					all_pieces[i][j + 1].matched = true
-					all_pieces[i][j + 1].dim()
-					
+			var piece = all_pieces[i][j]
+			if piece != null and piece.color == last_color and last_color != "":
+				count += 1
+				line_positions.append(Vector2(i, j))
+			else:
+				if count >= 3:
+					matches.append(line_positions.duplicate())
+				count = 1
+				line_positions = []
+				if piece != null:
+					line_positions.append(Vector2(i, j))
+					last_color = piece.color
+				else:
+					last_color = ""
+		if count >= 3:
+			matches.append(line_positions.duplicate())
+	return matches
+	
+func find_matches():
+	var matches = get_line_matches()
+	var matched_positions = {}
+	
+	for line in matches:
+		for pos in line:
+			var piece = all_pieces[pos.x][pos.y]
+			if piece != null:
+				piece.matched = true
+				piece.dim()
+				matched_positions[pos] = true
+		
+		if line.size() == 4:
+			var first = line[0]
+			var second = line[1]
+			var is_horizontal = (first.y == second.y)
+			var power_pos = line[line.size() - 1]
+			var power_piece = all_pieces[power_pos.x][power_pos.y]
+			if power_piece != null:
+				if is_horizontal:
+					power_piece.set_row_power()
+				else:
+					power_piece.set_column_power()
+				power_piece.matched = false
+				#TODO La fichita se queda medio opaca dxxx
+		elif line.size() >= 5:
+			var power_pos = line[line.size() / 2]
+			var power_piece = all_pieces[power_pos.x][power_pos.y]
+			if power_piece != null:
+				power_piece.state = PowState.ADJACENT
+				power_piece.set_adjacent_power()
+				power_piece.matched = false
+				#TODO La fichita se queda medio opaca dxxx
+	
 	get_parent().get_node("destroy_timer").start()
 	
 func destroy_matched():
 	var was_matched = false
 	var destroyed_count = 0
+	
 	for i in width:
 		for j in height:
-			if all_pieces[i][j] != null and all_pieces[i][j].matched:
+			var piece = all_pieces[i][j]
+			if piece != null and piece.matched:
 				was_matched = true
 				destroyed_count += 1
-				all_pieces[i][j].queue_free()
+				
+				match piece.state:
+					PowState.ROW:
+						for x in width:
+							if all_pieces[x][j] != null and !all_pieces[x][j].matched:
+								all_pieces[x][j].matched = true
+								all_pieces[x][j].dim()
+					PowState.COLUMN:
+						for y in height:
+							if all_pieces[i][y] != null and !all_pieces[i][y].matched:
+								all_pieces[i][y].matched = true
+								all_pieces[i][y].dim()
+					PowState.ADJACENT:
+						for x in width:
+							if all_pieces[x][j] != null and !all_pieces[x][j].matched:
+								all_pieces[x][j].matched = true
+								all_pieces[x][j].dim()
+						for y in height:
+							if all_pieces[i][y] != null and !all_pieces[i][y].matched:
+								all_pieces[i][y].matched = true
+								all_pieces[i][y].dim()
+					PowState.RAINBOW:
+						# Eh... hacer algo poderoso aslñdkfn
+						pass
+				
+				piece.queue_free()
 				all_pieces[i][j] = null
+	
 	if destroyed_count > 0:
 		var add_score = destroyed_count * 50
 		Globals.actual_score += add_score
 		score_changed.emit()
-				
+	
 	move_checked = true
 	if was_matched:
 		get_parent().get_node("collapse_timer").start()
