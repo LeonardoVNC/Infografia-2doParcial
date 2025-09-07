@@ -49,7 +49,7 @@ const SPRITES = {
 func _ready():
 	state = PowState.NONE
 	var path = _get_path("none")
-	print(path)
+	#print(path)
 	_set_sprite(path)
 	
 func _set_sprite(path: String) -> void:
@@ -69,25 +69,25 @@ func _get_path(type: String) -> String:
 func set_row_power() -> void:
 	state = PowState.ROW
 	var path = _get_path("row")
-	print(path)
+	#print(path)
 	_set_sprite(path)
 
 func set_column_power() -> void:
 	state = PowState.COLUMN
 	var path = _get_path("column")
-	print(path)
+	#print(path)
 	_set_sprite(path)
 	
 func set_adjacent_power() -> void:
 	state = PowState.ADJACENT
 	var path = _get_path("adjacent")
-	print(path)
+	#print(path)
 	_set_sprite(path)
 
 func set_rainbow_special() -> void:
 	state = PowState.RAINBOW
 	var path = _get_path("rainbow")
-	print(path)
+	#print(path)
 	_set_sprite(path)
 	
 func move(target):

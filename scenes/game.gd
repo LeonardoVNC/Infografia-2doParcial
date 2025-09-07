@@ -20,7 +20,7 @@ func _ready():
 
 func _on_game_timer_timeout() -> void:
 	time-=1
-	print("Tiempito antes de... por ahora nada: %d"%time)
+	print("Tiempo antes de terminar la partida: %d"%time)
 	TopUI.set_counter("%d"%time)
 	if (time == 0):
 		GameTimer.stop()
@@ -29,7 +29,7 @@ func _on_game_timer_timeout() -> void:
 func _on_turn_played():
 	if Globals.game_mode == "turnos":
 		turns-=1
-		print("Turnos antes de...por ahora nada: %d"%turns)
+		print("Turnos antes de terminar la partida: %d"%turns)
 		TopUI.set_counter("%d"%turns)
 		
 	elif Globals.game_mode == "tiempo":
