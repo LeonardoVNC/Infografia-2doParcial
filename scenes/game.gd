@@ -4,7 +4,7 @@ extends Node2D
 @onready var TopUI = $top_ui
 @onready var GridGame = $grid
 
-var turns = 25
+var turns = 5
 var time = 10
 
 func _ready():
@@ -37,7 +37,6 @@ func _on_turn_played():
 		
 func _on_grid_ready():
 	if Globals.game_mode == "tiempo":
-		print("OLAA")
 		GameTimer.paused = false
 		
 func _handle_end_game():
