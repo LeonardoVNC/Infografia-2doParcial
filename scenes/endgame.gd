@@ -5,7 +5,7 @@ extends TextureRect
 
 func _ready() -> void:
 	var msg = ""
-	if (Globals.actual_score >= 8000):
+	if (Globals.actual_score >= 12000):
 		msg = "Fabuloso!\nGanaste la partida!!\n"
 	else:
 		msg = "Pues ni tan mal\nMás suerte la proxima\n"

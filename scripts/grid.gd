@@ -252,39 +252,44 @@ func destroy_matched():
 	var was_matched = false
 	var destroyed_count = 0
 	
-	for i in width:
-		for j in height:
-			var piece = all_pieces[i][j]
-			if piece != null and piece.matched:
-				was_matched = true
-				destroyed_count += 1
-				
-				match piece.state:
-					PowState.ROW:
-						for x in width:
-							if all_pieces[x][j] != null and !all_pieces[x][j].matched:
-								all_pieces[x][j].matched = true
-								all_pieces[x][j].dim()
-					PowState.COLUMN:
-						for y in height:
-							if all_pieces[i][y] != null and !all_pieces[i][y].matched:
-								all_pieces[i][y].matched = true
-								all_pieces[i][y].dim()
-					PowState.ADJACENT:
-						for x in width:
-							if all_pieces[x][j] != null and !all_pieces[x][j].matched:
-								all_pieces[x][j].matched = true
-								all_pieces[x][j].dim()
-						for y in height:
-							if all_pieces[i][y] != null and !all_pieces[i][y].matched:
-								all_pieces[i][y].matched = true
-								all_pieces[i][y].dim()
-					PowState.RAINBOW:
-						# Eh... hacer algo poderoso aslñdkfn
-						pass
-				
-				piece.queue_free()
-				all_pieces[i][j] = null
+	while true:
+		var any_matched = false
+		for i in width:
+			for j in height:
+				var piece = all_pieces[i][j]
+				if piece != null and piece.matched:
+					was_matched = true
+					destroyed_count += 1
+					any_matched = true
+					
+					match piece.state:
+						PowState.ROW:
+							for x in width:
+								if all_pieces[x][j] != null and !all_pieces[x][j].matched:
+									all_pieces[x][j].matched = true
+									all_pieces[x][j].dim()
+						PowState.COLUMN:
+							for y in height:
+								if all_pieces[i][y] != null and !all_pieces[i][y].matched:
+									all_pieces[i][y].matched = true
+									all_pieces[i][y].dim()
+						PowState.ADJACENT:
+							for x in width:
+								if all_pieces[x][j] != null and !all_pieces[x][j].matched:
+									all_pieces[x][j].matched = true
+									all_pieces[x][j].dim()
+							for y in height:
+								if all_pieces[i][y] != null and !all_pieces[i][y].matched:
+									all_pieces[i][y].matched = true
+									all_pieces[i][y].dim()
+						PowState.RAINBOW:
+							# Eh... hacer algo poderoso aslñdkfn
+							pass
+					
+					piece.queue_free()
+					all_pieces[i][j] = null
+		if not any_matched:
+			break
 	
 	if destroyed_count > 0:
 		var add_score = destroyed_count * 50
