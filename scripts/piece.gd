@@ -85,8 +85,9 @@ func set_adjacent_power() -> void:
 	_set_sprite(path)
 
 func set_rainbow_special() -> void:
+	print("Rainbow wuuuuuu")
 	state = PowState.RAINBOW
-	var path = _get_path("rainbow")
+	var path = "res://assets/pieces/Rainbow.png"
 	#print(path)
 	_set_sprite(path)
 	

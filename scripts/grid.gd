@@ -165,8 +165,10 @@ func _process(delta):
 		touch_input()
 
 func get_line_matches():
-	var matches = []
+	var horizontal_matches = []
+	var vertical_matches = []
 	
+	# Horizontal matches
 	for j in height:
 		var count = 1
 		var last_color = ""
@@ -178,7 +180,7 @@ func get_line_matches():
 				line_positions.append(Vector2(i, j))
 			else:
 				if count >= 3:
-					matches.append(line_positions.duplicate())
+					horizontal_matches.append(line_positions.duplicate())
 				count = 1
 				line_positions = []
 				if piece != null:
@@ -187,8 +189,9 @@ func get_line_matches():
 				else:
 					last_color = ""
 		if count >= 3:
-			matches.append(line_positions.duplicate())
+			horizontal_matches.append(line_positions.duplicate())
 	
+	# Vertical matches
 	for i in width:
 		var count = 1
 		var last_color = ""
@@ -200,7 +203,7 @@ func get_line_matches():
 				line_positions.append(Vector2(i, j))
 			else:
 				if count >= 3:
-					matches.append(line_positions.duplicate())
+					vertical_matches.append(line_positions.duplicate())
 				count = 1
 				line_positions = []
 				if piece != null:
@@ -209,20 +212,45 @@ func get_line_matches():
 				else:
 					last_color = ""
 		if count >= 3:
-			matches.append(line_positions.duplicate())
-	return matches
+			vertical_matches.append(line_positions.duplicate())
+	
+	return [horizontal_matches, vertical_matches]
 	
 func find_matches():
-	var matches = get_line_matches()
+	var results = get_line_matches()
+	var horizontal_matches = results[0]
+	var vertical_matches = results[1]
 	var matched_positions = {}
+	var rainbow_created_positions = {}
 	
-	for line in matches:
+	for line in horizontal_matches + vertical_matches:
 		for pos in line:
 			var piece = all_pieces[pos.x][pos.y]
 			if piece != null:
 				piece.matched = true
 				piece.dim()
 				matched_positions[pos] = true
+	
+	for h_line in horizontal_matches:
+		for v_line in vertical_matches:
+			for h_pos in h_line:
+				for v_pos in v_line:
+					if h_pos == v_pos:
+						var piece = all_pieces[h_pos.x][h_pos.y]
+						if piece != null and piece.color == all_pieces[v_pos.x][v_pos.y].color:
+							if not rainbow_created_positions.has(h_pos):
+								piece.state = PowState.RAINBOW
+								piece.set_rainbow_special()
+								piece.matched = false
+								piece.restore_dim()
+								rainbow_created_positions[h_pos] = true
+	for line in horizontal_matches + vertical_matches:
+		var skip = false
+		for pos in line:
+			if rainbow_created_positions.has(pos):
+				skip = true
+				break
+		if skip: continue
 		
 		if line.size() == 4:
 			var first = line[0]
@@ -248,9 +276,25 @@ func find_matches():
 	
 	get_parent().get_node("destroy_timer").start()
 	
+func is_t_or_l(i: int, j: int, color: String) -> bool:
+	if all_pieces[i][j] == null:
+		return false
+	var horz = false
+	if i > 0 and i < width - 1:
+		if all_pieces[i - 1][j] != null and all_pieces[i + 1][j] != null:
+			if all_pieces[i - 1][j].color == color and all_pieces[i + 1][j].color == color:
+				horz = true
+	var vert = false
+	if j > 0 and j < height - 1:
+		if all_pieces[i][j - 1] != null and all_pieces[i][j + 1] != null:
+			if all_pieces[i][j - 1].color == color and all_pieces[i][j + 1].color == color:
+				vert = true
+	return horz and vert
+	
 func destroy_matched():
 	var was_matched = false
 	var destroyed_count = 0
+	var rainbow_triggered = false
 	
 	while true:
 		var any_matched = false
@@ -283,8 +327,12 @@ func destroy_matched():
 									all_pieces[i][y].matched = true
 									all_pieces[i][y].dim()
 						PowState.RAINBOW:
-							# Eh... hacer algo poderoso aslñdkfn
-							pass
+							for ix in width:
+								for jy in height:
+									if all_pieces[ix][jy] != null and !all_pieces[ix][jy].matched:
+										all_pieces[ix][jy].matched = true
+										all_pieces[ix][jy].dim()
+							rainbow_triggered = true
 					
 					piece.queue_free()
 					all_pieces[i][j] = null
