@@ -8,3 +8,6 @@ var current_count = 0
 
 func set_counter(text: String):
 	counter_label.text = text
+	
+func set_score(text: String):
+	score_label.text = text

@@ -37,7 +37,7 @@ var final_touch = Vector2.ZERO
 var is_controlling = false
 
 # scoring variables and signals
-
+signal score_changed
 
 # counter variables and signals
 signal played_turn
@@ -201,12 +201,18 @@ func find_matches():
 	
 func destroy_matched():
 	var was_matched = false
+	var destroyed_count = 0
 	for i in width:
 		for j in height:
 			if all_pieces[i][j] != null and all_pieces[i][j].matched:
 				was_matched = true
+				destroyed_count += 1
 				all_pieces[i][j].queue_free()
 				all_pieces[i][j] = null
+	if destroyed_count > 0:
+		var add_score = destroyed_count * 50
+		Globals.actual_score += add_score
+		score_changed.emit()
 				
 	move_checked = true
 	if was_matched:
