@@ -41,6 +41,7 @@ var is_controlling = false
 
 # counter variables and signals
 signal played_turn
+signal grid_ready
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -259,6 +260,7 @@ func check_after_refill():
 				get_parent().get_node("destroy_timer").start()
 				return
 	state = MOVE
+	grid_ready.emit()
 	
 	move_checked = false
 
