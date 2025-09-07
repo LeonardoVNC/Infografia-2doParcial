@@ -43,14 +43,12 @@ const SPRITES = {
 		"pink": "res://assets/pieces/Pink Adjacent.png",
 		"yellow": "res://assets/pieces/Yellow Adjacent.png",
 	},
-	"rainbow": {
-		
-	}
+	"rainbow": "res://assets/pieces/Rainbow.png"
 }
 
 func _ready():
 	state = PowState.NONE
-	var path = _get_path("adjacent")
+	var path = _get_path("none")
 	print(path)
 	_set_sprite(path)
 	
@@ -60,6 +58,7 @@ func _set_sprite(path: String) -> void:
 	sprite.texture = tex
 	
 func _get_path(type: String) -> String:
+	if type == "rainbow" : return SPRITES[type]
 	if !SPRITES.has(type) || !SPRITES[type].has(color):
 		print("Fijate tu lista de sprites, algo raro hay ahi")
 		print(color)
