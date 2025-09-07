@@ -240,9 +240,9 @@ func find_matches():
 						if piece != null and piece.color == all_pieces[v_pos.x][v_pos.y].color:
 							if not rainbow_created_positions.has(h_pos):
 								piece.state = PowState.RAINBOW
-								piece.set_rainbow_special()
+								piece.set_rainbow_special(piece.color)
+								piece.paint_rainbow(piece.color)
 								piece.matched = false
-								piece.restore_dim()
 								rainbow_created_positions[h_pos] = true
 	for line in horizontal_matches + vertical_matches:
 		var skip = false

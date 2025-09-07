@@ -84,8 +84,9 @@ func set_adjacent_power() -> void:
 	#print(path)
 	_set_sprite(path)
 
-func set_rainbow_special() -> void:
+func set_rainbow_special(color: String) -> void:
 	print("Rainbow wuuuuuu")
+	print(color)
 	state = PowState.RAINBOW
 	var path = "res://assets/pieces/Rainbow.png"
 	#print(path)
@@ -102,3 +103,19 @@ func dim():
 	
 func restore_dim():
 	$Sprite2D.modulate = Color(1, 1, 1, 1)
+
+func paint_rainbow(color: String):
+	match color:
+		"blue":
+			$Sprite2D.modulate = Color(0.2, 0.4, 1)
+		"green":
+			$Sprite2D.modulate = Color(0.2, 1, 0.2)
+		"light_green":
+			$Sprite2D.modulate = Color(0.5, 1, 0.5)
+		"orange":
+			$Sprite2D.modulate = Color(1, 0.6, 0.2)
+		"pink":
+			$Sprite2D.modulate = Color(1, 0.4, 0.7)
+		"yellow":
+			$Sprite2D.modulate = Color(1, 1, 0.3)
+	
